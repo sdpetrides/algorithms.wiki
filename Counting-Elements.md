@@ -1,6 +1,6 @@
 ### Counting Elements in an Unsorted List
 
-If we are interested in counting to number of occurrences of the elements in an unsorted list, the most time efficient manner is to add the elements to a hash table and later traverse the hash table to extract the counts.
+If we are interested in counting the number of occurrences of elements in an unsorted list, the most time efficient manner is to add the elements to a hash table and later traverse the hash table to extract the counts.
 
 #### Example
 ```
@@ -16,11 +16,11 @@ This requires O(n) space and proceeds in linear time.
 
 If we are only interested in the counts of a certain number of elements, the algorithm changes a bit. It begins with the problem of finding a majority element.
 
-The important property of having a majority element, is that most elements in a list are the majority. In other words, there are more elements that are the majority element than elements that are not the majority element. (Duh) This means we can hold a single counter and traverse the list incrementing when we find the majority element and decrementing when we find the minority element.
+The important property of having a majority element, is that most elements in a list are the majority. In other words, there are more elements that are the majority element than elements that are not the majority element. (Duh) This means we can hold a single counter and traverse the list incrementing when we find the majority element and decrementing when we do not find the majority element.
 
 So how do we find the majority element in the first place?
 
-The solution is to pick the first element and assume it is the majority. As we traverse and find that other elements are out numbering that majority candidate, we can choose a new candidate. This traversal serves to eliminate all candidates that are not majority elements.
+The solution is to pick the first element and assume it is the majority. As we traverse and find that other elements are out numbering that majority candidate, we can choose a new candidate. This traversal serves to eliminate all elements that are not the majority element.
 
 #### Psuedocode (Python3)
 ```
@@ -41,7 +41,7 @@ def majorityElement(self, nums: List[int]) -> int:
 
 When the count is zero, there is no majority element in the section of the list that was previously traversed. If there is a majority element, it must exist in the section of the list that has not been traversed and it will hold a majority in that section of the list. Therefore, we choose the current element as the candidate and proceed.
 
-After we complete the first traversal, we have a final candidate element that may or may not be the majority element. We use the second traversal to check if the candidate element holds a majority in the list.
+After we complete the first traversal, we have a final candidate element that may or may not be the majority element. We use the second traversal to check if the final candidate element holds a majority in the list.
 
 #### Example 1
 In this example, our final candidate is the majority element.
