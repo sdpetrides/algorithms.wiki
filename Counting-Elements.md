@@ -1,6 +1,6 @@
 ### Counting Elements in an Unsorted List
 
-If we are interesting in counting to number of occurrences of the elements in an unsorted list, the most time efficient manner is to add the elements to a hash table and later traverse the hash table to extract the counts.
+If we are interested in counting to number of occurrences of the elements in an unsorted list, the most time efficient manner is to add the elements to a hash table and later traverse the hash table to extract the counts.
 
 #### Example
 ```
@@ -14,15 +14,13 @@ This requires O(n) space and proceeds in linear time.
 
 ### Finding a Majority (Boyer-Moore Majority Vote)
 
-If we are only interesting in the counts of a certain number of elements, the algorithm changes a bit. It begins with the problem of finding a majority element; the pattern follows from there.
+If we are only interested in the counts of a certain number of elements, the algorithm changes a bit. It begins with the problem of finding a majority element.
 
-The important property of having a majority element, is that most elements are the majority. In other words, there are more elements that are the majority element than are not the majority element. Thus, we can hold a single counter and traverse the list incrementing when we find the majority element and decrementing when we find the minority element.
+The important property of having a majority element, is that most elements in a list are the majority. In other words, there are more elements that are the majority element than elements that are not the majority element. (Duh) This means we can hold a single counter and traverse the list incrementing when we find the majority element and decrementing when we find the minority element.
 
 So how do we find the majority element in the first place?
 
 The solution is to pick the first element and assume it is the majority. As we traverse and find that other elements are out numbering that majority candidate, we can choose a new candidate. This traversal serves to eliminate all candidates that are not majority elements.
-
-This works only if we use a second traversal to verify than our final candidate is in fact the majority element.
 
 #### Psuedocode (Python3)
 ```
@@ -116,7 +114,7 @@ def majorityElement(self, nums: List[int]) -> List[int]:
 
 If this algorithm is used to find the elements that represent smaller amounts of the list, time and space complexity increases. For example, to find elements with count greater than 3, the number of candidates and counts grows to the order of the input and the time complexity grows beyond the order of the input because of the number of comparisons at each element in the list.
 
-For this reason, the Majority/Minority algorithm is not useful for counting many elements in an unsorted list. In fact, the beginning of this article outlines an algorithm and data structure (hash table) that can solve this counting problem in linear time and space.
+For this reason, the Majority/Minority algorithm is not useful for counting many elements in an unsorted list. Return to the beginning of this article to see an algorithm and data structure (hash table) that can solve this counting problem in linear time and space.
 
 ### Sources
 
@@ -124,4 +122,6 @@ For this reason, the Majority/Minority algorithm is not useful for counting many
 
 ### Practice
 
-[LeetCode](https://leetcode.com/problems/majority-element/)
+[LeetCode Majority Element](https://leetcode.com/problems/majority-element/)
+
+[LeetCode Majority Element II](https://leetcode.com/problems/majority-element-ii/)
