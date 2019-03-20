@@ -25,6 +25,31 @@ Quickselect is an algorithm that uses partition-based selection and can achieve 
 
 In this algorithm, all elements are compared to a single element called the pivot. After these comparisons, all elements are determined to be less than or greater than this pivot. In an effort to find the _kth_ element, it is only necessary to continue searching in the section where the _kth_ element lies. Thus, the next iteration of pivot comparisons is only necessary on one section. The algorithm continues until the pivot element is locked into its final location and it is at the _kth_ position of the array.
 
+#### Psuedocode (Python3)
+```
+def findKthLargest(self, nums: List[int], k: int) -> int:
+    n = len(nums)
+    target = n - k
+    right = n - 1
+    left = 0
+    while True:
+        pivot = nums[right]
+        toBeSwapped = left
+        for idx in range(left, right + 1):
+            if nums[idx] <= pivot:
+                temp = nums[idx]
+                nums[idx] = nums[toBeSwapped]
+                nums[toBeSwapped] = temp
+                savedIdx = toBeSwapped
+                toBeSwapped += 1
+        if savedIdx == target:
+            return nums[savedIdx]
+        elif savedIdx < target:
+            left = savedIdx + 1
+        else:
+            right = savedIdx - 1
+```
+
 #### Example: 9 elements, searching for the median element _5th_
 ```
  5   9   3   1  6  2  8  4 [7]
@@ -37,6 +62,11 @@ In this algorithm, all elements are compared to a single element called the pivo
 ```
 The Quickselect algorithm has a similar time complexity analysis to the Quicksort algorithm with respect to worst case and average case. On any input, its worst case is O(n^2) and average case O(n). On randomized input, its worst case drops to O(n). In practice, it is known as an efficient algorithm for element selection.
 
+### Sources
+
+### Practice
+
+[LeetCode Kth Largest Element](https://leetcode.com/problems/kth-largest-element-in-an-array/)
 
 
 
