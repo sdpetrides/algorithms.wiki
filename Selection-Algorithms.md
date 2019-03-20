@@ -22,11 +22,11 @@ We can use a partial sort to find the _kth_ element. To find the _kth_ smallest 
 
 Finding the _n/2th_ (median) element of an unsorted array using this partial sort is order O(n^2) time since k is n/2.
 
-Furthermore, This partial sort can be continued to a complete sort of all n elements; this is called selection sort and it runs in O(n^2) time.
+This partial sort can be continued for a complete sort of all n elements; this is called selection sort and it runs in O(n^2) time.
 
 ### Partial Sort With Data Structures
 
-Using a priority queue, the minimum (or maximum) value can be extracted in O(log n) time. Finding the _kth_ element can be achieved by extracting the min k times. Thus, we can expect this algorithm to run in O(n log n) time.
+Using a priority queue, the minimum (or maximum) value can be extracted in O(log n) time. Finding the _kth_ element can be achieved by extracting the minimum value k times. Since k can be of the order n, we can expect this algorithm to run in O(n log n) time.
 
 #### Pseudocode (C)
 ```
@@ -84,7 +84,9 @@ void build_heap(int *nums, int numsSize)
 }
 ```
 
-Still, algorithms exist that can achieve average case linear performance to find the _kth_ element of an unsorted array.
+Building the heap and finding the _kth_ element in an array requires O(n log n) time. Though it is optimized, it is of the same order as sorting the array completely.
+
+Finally, algorithms exist that can achieve average case linear performance to find the _kth_ element of an unsorted array.
 
 ### Quickselect
 
@@ -127,6 +129,8 @@ def findKthLargest(self, nums: List[int], k: int) -> int:
                 5 [6]         # Pivot must be element 6, the 5th element is in the section to the left.
                [5]            # Pivot must be element 5, the pivot is the 5th element.
 ```
+In the average case, the number of comparisons for this algorithm follows roughly to the following summation: `n + n/2 + n/4 + n/8 + ... + 1`. We know that this sum is of order O(n).
+
 The Quickselect algorithm has a similar time complexity analysis to the Quicksort algorithm with respect to worst case and average case. On any input, its worst case is O(n^2) and average case O(n). On randomized input, its worst case drops to O(n). In practice, it is known as an efficient algorithm for element selection.
 
 ### Sources
