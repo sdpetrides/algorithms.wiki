@@ -1,3 +1,5 @@
+Various methods for counting elements in unsorted lists.
+
 ### Counting Elements in an Unsorted List
 
 If we are interested in counting the number of occurrences of elements in an unsorted list, the most time efficient manner is to add the elements to a hash table and later traverse the hash table to extract the counts.
