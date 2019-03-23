@@ -22,7 +22,3 @@ findSmallestPairDifference(list l):
 #### Why it works
 
 As noted above, every element in the list has a distance from every other element in the list. By sorting the list, we are placing each element adjacent to the two elements that are closest to the given element. In other words, each element and its two neighbors are guaranteed to be the two shorted pair differences for that element. Therefore, we are essentially applying a powerful heuristic to our search and this significantly reduces the number of pairs we need to check.
-
-### Practice
-
-[Find K-th Smallest Pair Distance](https://leetcode.com/problems/find-k-th-smallest-pair-distance/)
