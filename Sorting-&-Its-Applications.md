@@ -37,13 +37,15 @@ If we are interested in finding the _kth_ smallest difference between elements, 
 
 ```
 List:  1   5   6   8   14   17
-
 Distance from all other elements:
-      [4]
-       5  [1]
-       7   3  [2]
-       13  9   8  [6]  
-       16  12  11  9  [3]
+     1:   [4]  5   7   13   16
+     5:       [1]  3   9    12
+     6:           [2]  8    11
+     8:               [6]   9
+    14:                    [3]
+Sorted Pair Distances (no duplicates):
+1 2 3 4 [5] 6 7 8 9 11 12 13 16
+k = 5 (pair_dist[k-1])
 ```
 Using the grid to view all of the differences between elements (with the minimum candidates in square brackets), we can see that the _fifth_ minimum distance is not included in the minimum candidates.
 
