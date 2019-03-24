@@ -1,8 +1,16 @@
-This page gives examples of the properties of sorted lists and how they can be used to solve various problems.
+This page discusses the properties of sorted lists and how they can be used to solve various problems.
 
-### Differences Between Elements
+## Differences Between Elements
 
-In a list of _n_ elements, there are `(n-1)(n)/2` unique pairs of elements. If we are looking to find a minimum difference within a pair, it will lie somewhere in that set of unique pairs. Check every pair to find the minimum difference would result in an algorithm that runs in O(n^2) time. By sorting the given list, we can significantly reduce the number of possible pairs it can be.
+### Maximum Distance Between Elements
+
+Finding the maximum distance between elements is very straight-forward since it will come between the smallest element and the largest element. With a single traversal, we can find the minimum and maximum values and calculate the maximum distance between elements.
+
+This algorithm runs in O(n) time for unsorted lists and O(1) time for sorted lists.
+
+### Minimum Distance Between Elements
+
+In a list of _n_ elements, there are `(n-1)(n)/2` unique pairs of non-duplicate elements. If we are looking to find a minimum difference within a pair, we could look somewhere in that set of unique pairs. Checking every pair to find the minimum difference would result in an algorithm that runs in O(n^2) time. This algorithm works but can be optimized using sorting to reduce the number of possible pairs to check.
 
 #### How it works
 
@@ -21,4 +29,24 @@ findSmallestPairDifference(list l):
 
 #### Why it works
 
-As noted above, every element in the list has a distance from every other element in the list. By sorting the list, we are placing each element adjacent to the two elements that are closest to the given element. In other words, each element and its two neighbors are guaranteed to be the two shorted pair differences for that element. Therefore, we are essentially applying a powerful heuristic to our search and this significantly reduces the number of pairs we need to check.
+As noted above, every element in the list has a distance from every other element in the list. By sorting the list, we are placing each element adjacent to the two elements that are closest to the given element. In other words, each element and its two neighbors are guaranteed to be the two shorted pair differences for that element. Therefore, we are essentially applying a powerful heuristic to our search and this significantly reduces the number of pairs we need to check. With a simple traversal, checking each element and its neighbor to the right, we check each of these minimum difference candidates to find the true minimum difference pair.
+
+### _Kth_ Smallest Difference Between Elements
+
+If we are interested in finding the _kth_ smallest difference between elements, things get more tricky. Our candidate-finder heuristic seen above does not apply as neatly to this problem since there _k_ may be greater than the length of input and the _kth_ smallest difference may not even exist within the list of candidates.
+
+```
+List:  1   5   6   8   14   17
+
+Distance from all other elements:
+      [4]
+       5  [1]
+       7   3  [2]
+       13  9   8  [6]  
+       16  12  11  9  [3]
+```
+Using the grid to view all of the differences between elements (with the minimum candidates in square brackets), we can see that the _fifth_ minimum distance is not included in the minimum candidates.
+
+
+
+
