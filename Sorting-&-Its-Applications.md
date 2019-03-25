@@ -4,7 +4,7 @@ This page discusses the properties of sorted lists and how they can be used to s
 
 ### Maximum Distance Between Elements
 
-Finding the maximum distance between elements is very straight-forward since it will come between the smallest element and the largest element. With a single traversal, we can find the minimum and maximum values and calculate the maximum distance between elements.
+Finding the maximum distance between elements is very straight-forward since it will always be between the smallest element and the largest element. With a single traversal, we can find the minimum and maximum values and calculate the maximum distance between elements.
 
 This algorithm runs in O(n) time for unsorted lists and O(1) time for sorted lists.
 
@@ -29,7 +29,7 @@ findSmallestPairDifference(list l):
 
 #### Why it works
 
-As noted above, every element in the list has a distance from every other element in the list. By sorting the list, we are placing each element adjacent to the two elements that are closest to the given element. In other words, each element and its two neighbors are guaranteed to be the two shorted pair differences for that element. Therefore, we are essentially applying a powerful heuristic to our search and this significantly reduces the number of pairs we need to check. With a simple traversal, checking each element and its neighbor to the right, we check each of these minimum difference candidates to find the true minimum difference pair.
+As noted above, every element in the list has a distance from every other element in the list. By sorting the list, we are placing each element adjacent to the two elements that are closest to that element. In other words, an element's two neighbors are guaranteed to be the two shortest pair differences for that element. Therefore, we are essentially applying a powerful heuristic to our search and this significantly reduces the number of pairs we need to check. With a simple traversal, checking each element and its neighbor to the right, we check each of these minimum difference candidates to find the true minimum difference pair.
 
 ### _Kth_ Smallest Difference Between Elements
 
@@ -50,7 +50,9 @@ k = 4 (pair_dist[k-1])
 ```
 Using the grid to view all of the differences between elements (with the minimum candidates in square brackets), we can see that the _fourth_ minimum distance, 5 in this case, is not included in the minimum candidates. We'll have to get creative here to avoid calculating and checking all pair distances.
 
-Let's take a look at this grid of pair distances. Since we calculated it from a sorted list, two important properties hold of any element i: elements to the left are less than i and elements below are less an i. For these reasons, it is possible to count the number of elements less than or greater than a particular element in O(n) time. This will become quite useful in solving the greater question.
+Let's take a look at the grid of pair distances above. Since we calculated the grid from a sorted list, two important properties hold of any element _i_: elements to the left are less than _i_ and elements below are less an _i_. For these reasons, it is possible to count the number of elements less than or greater than a particular element in O(n) time. This will become quite useful in solving the greater question.
+
+See below for an example traversal of this pair distance grid. Follow line of comparisons beginning with the left-most element _3_ and ending with the bottom-most element _8_.
 
 #### Example
 ```
@@ -67,9 +69,11 @@ How many elements are equal to or less than 12?
 final_count = 9 elements
 ```
 
-Let's rewind to see how this routine helps us solve our problem. In the context of pair distances, the element at grid[i][j] represents the distance between list[i] and list[j]. In this problem, we are interested in finding the _kth_ smallest pair distance. Again, calculating the full sorted list of pair distances is too expensive. However, we have found an inexpensive way to find the position in said sorted pair distances list of a given pair distance. In addition, since we know the range of possible pair distances ([0, max - min]), we can use a form of binary search to quickly narrow down possible pair distances that can be the _kth_ smallest pair distance.
+Let's rewind to see how this routine helps us solve our problem. In the context of pair distances, the element at grid[i][j] represents the distance between list[i] and list[j]. In this problem, we are interested in finding the _kth_ smallest pair distance. Again, calculating the full sorted list of pair distances is too expensive. However, we have found an inexpensive way to find the position in said sorted pair distances list of a given pair distance. Finally, since we know the range of possible pair distances ([0, max - min]), we can use a form of binary search to quickly narrow down possible pair distances that can be the _kth_ smallest pair distance.
 
-The binary search moves through the full sorted list of pair distances. We use the result from grid traversal and compare against k to see if we must try a lower or higher guess for the next iteration of the binary search. When the search is complete (lo >= hi), we have found the _kth_ smallest pair distance.
+### How It Works
+
+The binary search moves through the full sorted list of pair distances. We use the result from grid traversal to compare against _k_ to see if we must try a lower or higher guess for the next iteration of the binary search. When the search is complete (lo >= hi), we have found the _kth_ smallest pair distance.
 
 #### Psuedocode (Python)
 ```
@@ -148,6 +152,4 @@ return 4
 
 #### How Did We Do
 
-Let's take a look at our algorithm in parts and assess the efficiency of each. First, sorting the given input takes O(n log n). Next, the binary search lasts for approximately `log d` iterations where d is the maximum distance between to elements. Within each iteration, the sorted list undergoes the special traversal, which takes O(n) time. In total, this algorithm runs in O(n log n + d log n) time.
-
-
+Let's take a look at our algorithm in parts and assess the efficiency of each. First, sorting the given input takes O(n log n). Next, the binary search lasts for approximately `log d` iterations where d is the maximum distance between two elements. Within each iteration, the sorted list undergoes the special traversal, which takes O(n) time. In total, this algorithm runs in O(n log n + d log n) time.
