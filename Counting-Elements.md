@@ -7,10 +7,10 @@ If we are interested in counting the number of occurrences of elements in an uns
 #### Example
 ```
 3 3 4 2 3 2 3 1 3
-[1] -1 = 1
-[2] - 1 + 1 = 2
-[3] - 1 + 1 + 1 + 1 + 1 = 5
-[4] - 1 = 1
+[1] -> 1 = 1
+[2] -> 1 + 1 = 2
+[3] -> 1 + 1 + 1 + 1 + 1 = 5
+[4] -> 1 = 1
 ```
 This requires O(n) space and proceeds in linear time.
 
